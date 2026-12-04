@@ -1,0 +1,16 @@
+# Mantém a base de dados Supabase ativa (o plano gratuito pausa após 7 dias sem utilização).
+# Corre automaticamente 2 vezes por semana. Não lê nem altera dados.
+name: Manter Supabase ativo
+on:
+  schedule:
+    - cron: '23 6 * * 1,4'   # segundas e quintas, 06:17 UTC
+  workflow_dispatch:          # permite correr à mão (botão «Run workflow»)
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Contactar o Supabase
+        run: |
+          curl -s -o /dev/null -w "Supabase respondeu: %{http_code}\n" \
+            "https://mwntjangyvagvdynufto.supabase.co/rest/v1/colabs?select=id&limit=1" \
+            -H "apikey: sb_publishable_fn-lorcNPerEMkHRxKRlmA_NboTmLlV"
